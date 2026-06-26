@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: rate-limiter-redis
+    ports:
+      - "6379:6379"
+
+  limiter-1:
+    build: .
+    container_name: rate-limiter-node-1
+    command: ["--store=redis", "--redis-host=redis", "--port=8080", "--algo=token_bucket"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redis
+
+  limiter-2:
+    build: .
+    container_name: rate-limiter-node-2
+    command: ["--store=redis", "--redis-host=redis", "--port=8080", "--algo=fixed_window"]
+    ports:
+      - "8081:8080"
+    depends_on:
+      - redis
+
+  limiter-3:
+    build: .
+    container_name: rate-limiter-node-3
+    command: ["--store=redis", "--redis-host=redis", "--port=8080", "--algo=sliding_window"]
+    ports:
+      - "8082:8080"
+    depends_on:
+      - redis

@@ -1,0 +1,6 @@
+-std=gnu++11
+-Iinternal
+-Ithird_party/std_override
+-Ithird_party
+-D_WIN32_WINNT=0x0A00
+-DJSON_HAS_CPP_11
